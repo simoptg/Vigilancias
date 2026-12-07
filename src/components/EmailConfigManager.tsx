@@ -1,15 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Language, EmailSettings } from '../types';
-import { Mail, Save, Loader2, CheckCircle2, AlertCircle, Key, Settings, CalendarDays } from 'lucide-react';
+import { Mail, Save, Loader2, CheckCircle2, AlertCircle, Key, Settings } from 'lucide-react';
 import { api } from '../utils/api';
 
 interface EmailConfigManagerProps {
   lang: Language;
-  schoolYear: string;
-  onSchoolYearChange: (schoolYear: string) => void;
 }
 
-export default function EmailConfigManager({ lang, schoolYear, onSchoolYearChange }: EmailConfigManagerProps) {
+export default function EmailConfigManager({ lang }: EmailConfigManagerProps) {
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState('');
@@ -23,12 +21,6 @@ export default function EmailConfigManager({ lang, schoolYear, onSchoolYearChang
   const [enabled, setEnabled] = useState(false);
   const [resendApiKey, setResendApiKey] = useState('');
   const [hasApiKey, setHasApiKey] = useState(false);
-
-  // Configurações gerais (ano letivo)
-  const [schoolYearDraft, setSchoolYearDraft] = useState(schoolYear);
-  const [isSavingYear, setIsSavingYear] = useState(false);
-  const [yearError, setYearError] = useState('');
-  const [yearSuccess, setYearSuccess] = useState('');
 
   const fetchConfig = async () => {
     try {
@@ -53,33 +45,6 @@ export default function EmailConfigManager({ lang, schoolYear, onSchoolYearChang
   useEffect(() => {
     fetchConfig();
   }, []);
-
-  useEffect(() => {
-    setSchoolYearDraft(schoolYear);
-  }, [schoolYear]);
-
-  const handleSaveSchoolYear = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSavingYear(true);
-    setYearError('');
-    setYearSuccess('');
-
-    try {
-      const saved = await api.settings.save(schoolYearDraft.trim());
-      const value = saved?.schoolYear || schoolYearDraft.trim();
-      onSchoolYearChange(value);
-      setSchoolYearDraft(value);
-      setYearSuccess(lang === 'pt' ? 'Ano letivo guardado com sucesso!' : 'School year saved successfully!');
-    } catch (err) {
-      setYearError(
-        err instanceof Error
-          ? err.message
-          : (lang === 'pt' ? 'Erro ao guardar o ano letivo.' : 'Error saving school year.')
-      );
-    } finally {
-      setIsSavingYear(false);
-    }
-  };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -120,70 +85,15 @@ export default function EmailConfigManager({ lang, schoolYear, onSchoolYearChang
         <div className="flex items-center gap-3 mb-2">
           <Settings className="h-5 w-5 text-blue-400" />
           <h2 className="text-xl font-bold tracking-tight">
-            {lang === 'pt' ? 'Configurações' : 'Settings'}
+            {lang === 'pt' ? 'Config Email (Resend)' : 'Email Config (Resend)'}
           </h2>
         </div>
         <p className="text-slate-400 text-xs">
           {lang === 'pt'
-            ? 'Ano letivo e dados de envio das notificações de vigilância.'
-            : 'School year and invigilation notification settings.'}
+            ? 'Configure os dados necessários para enviar notificações de vigilância via Resend.'
+            : 'Configure the settings required to send invigilation notifications via Resend.'}
         </p>
       </div>
-
-      <form onSubmit={handleSaveSchoolYear} className="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 space-y-5">
-        <div className="pb-4 border-b border-slate-100">
-          <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-            <CalendarDays className="h-4 w-4 text-blue-600" />
-            {lang === 'pt' ? 'Configurações Gerais' : 'General Settings'}
-          </h3>
-          <p className="text-[11px] text-slate-500 mt-1">
-            {lang === 'pt'
-              ? 'Ano letivo apresentado no rodapé, nas listagens e nas exportações em PDF.'
-              : 'School year shown in the footer, listings and PDF exports.'}
-          </p>
-        </div>
-
-        {yearError && (
-          <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 text-xs px-4 py-3 rounded-lg">
-            <AlertCircle className="h-4 w-4 shrink-0" />
-            {yearError}
-          </div>
-        )}
-
-        {yearSuccess && (
-          <div className="flex items-center gap-2 bg-green-50 border border-green-200 text-green-700 text-xs px-4 py-3 rounded-lg">
-            <CheckCircle2 className="h-4 w-4 shrink-0" />
-            {yearSuccess}
-          </div>
-        )}
-
-        <div className="space-y-1.5">
-          <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-            {lang === 'pt' ? 'Ano Letivo' : 'School Year'}
-          </label>
-          <input
-            type="text"
-            value={schoolYearDraft}
-            onChange={e => setSchoolYearDraft(e.target.value)}
-            placeholder="2026/2027"
-            className="w-full max-w-xs border border-slate-200 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
-          />
-          <p className="text-[10px] text-slate-400">
-            {lang === 'pt'
-              ? 'Formato AAAA/AAAA (ex.: 2026/2027).'
-              : 'Format YYYY/YYYY (e.g. 2026/2027).'}
-          </p>
-        </div>
-
-        <button
-          type="submit"
-          disabled={isSavingYear}
-          className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-6 py-3 rounded-lg transition disabled:opacity-50 cursor-pointer"
-        >
-          {isSavingYear ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-          <span>{lang === 'pt' ? 'Guardar Ano Letivo' : 'Save School Year'}</span>
-        </button>
-      </form>
 
       {error && (
         <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 text-xs px-4 py-3 rounded-lg">
@@ -200,18 +110,6 @@ export default function EmailConfigManager({ lang, schoolYear, onSchoolYearChang
       )}
 
       <form onSubmit={handleSave} className="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 space-y-5">
-        <div className="pb-4 border-b border-slate-100">
-          <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-            <Mail className="h-4 w-4 text-blue-600" />
-            {lang === 'pt' ? 'Email (Resend)' : 'Email (Resend)'}
-          </h3>
-          <p className="text-[11px] text-slate-500 mt-1">
-            {lang === 'pt'
-              ? 'Configure os dados necessários para enviar notificações de vigilância via Resend.'
-              : 'Configure the settings required to send invigilation notifications via Resend.'}
-          </p>
-        </div>
-
         <div className="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-100">
           <div>
             <p className="text-sm font-bold text-slate-800">

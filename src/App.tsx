@@ -128,9 +128,6 @@ export default function App() {
   // Active Screen / Tab option: dashboard, teachers, rooms, exams, schedule, reports, backup
   const [activeTab, setActiveTab] = useState<string>('dashboard');
 
-  // Ano letivo configurável: apresentado no rodapé e nas exportações
-  const [schoolYear, setSchoolYear] = useState<string>('2026/2027');
-
   // Initial data fetch
   useEffect(() => {
     const fetchData = async () => {
@@ -159,14 +156,6 @@ export default function App() {
         setAvailableRoles([]);
       } finally {
         setIsLoading(false);
-      }
-
-      // Configurações gerais: falha isolada para não impedir o carregamento dos restantes dados
-      try {
-        const settings = await api.settings.get();
-        if (settings?.schoolYear) setSchoolYear(settings.schoolYear);
-      } catch (error) {
-        console.error('Error fetching app settings:', error);
       }
     };
     fetchData();
@@ -631,7 +620,6 @@ export default function App() {
         onLoginSuccess={setSession} 
         teachersList={teachers}
         onRegisterTeacher={handleAddTeacher}
-        schoolYear={schoolYear}
       />
     );
   }
@@ -937,7 +925,6 @@ export default function App() {
                   exams={exams} 
                   allocations={allocations}
                   availableRoles={availableRoles}
-                  schoolYear={schoolYear}
                 />
               )}
               {activeTab === 'notifications' && (
@@ -951,11 +938,7 @@ export default function App() {
                 />
               )}
               {activeTab === 'emailConfig' && session.role === 'admin' && (
-                <EmailConfigManager
-                  lang={lang}
-                  schoolYear={schoolYear}
-                  onSchoolYearChange={setSchoolYear}
-                />
+                <EmailConfigManager lang={lang} />
               )}
               {activeTab === 'backup' && (
                 <BackupLogs 

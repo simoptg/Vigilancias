@@ -29,7 +29,7 @@ export const translations = {
     tabSchedule: "Alocações & Escala",
     tabReports: "Relatórios & Exportar",
     tabNotifications: "Enviar Notificações",
-    tabEmailConfig: "Configurações",
+    tabEmailConfig: "Config Email",
     tabBackup: "Nuvem & Backup",
 
     // Dashboard
@@ -146,7 +146,7 @@ export const translations = {
     previewTitle: "Visualização do Relatório Oficial",
     reportHeader: "Escala Oficial de Vigilâncias - Exames Nacionais",
     reportGeneratedAt: "Gerado em",
-    schoolYearLabel: "Ano Letivo",
+    schoolYear: "Ano Letivo: 2026/2027",
     signatureAdmin: "O Coordenador de Exames",
     presenceSignature: "Assinatura de Presença",
 
@@ -188,7 +188,7 @@ export const translations = {
     tabSchedule: "Allocations & Roster",
     tabReports: "Reports & Export",
     tabNotifications: "Send Notifications",
-    tabEmailConfig: "Settings",
+    tabEmailConfig: "Email Config",
     tabBackup: "Cloud & Backup",
 
     // Dashboard
@@ -305,7 +305,7 @@ export const translations = {
     previewTitle: "Official Scale Roster Sheet Preview",
     reportHeader: "Official Invigilation Scale - National Exams",
     reportGeneratedAt: "Generated on",
-    schoolYearLabel: "School Year",
+    schoolYear: "School Year: 2026/2027",
     signatureAdmin: "Exam Coordinator Signature",
     presenceSignature: "Presence Signature",
 

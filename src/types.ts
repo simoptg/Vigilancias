@@ -88,12 +88,6 @@ export interface EmailSettings {
   hasApiKey?: boolean;
 }
 
-export interface AppSettings {
-  id: string;
-  schoolYear: string;
-  updatedAt?: string | null;
-}
-
 export type Language = 'pt' | 'en';
 
 export type UserRole = 'admin' | 'teacher';
