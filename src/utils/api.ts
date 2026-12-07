@@ -1,4 +1,4 @@
-import { Teacher, Room, Exam, Allocation, NotificationLog } from '../types';
+import { Teacher, Room, Exam, Allocation, NotificationLog, AppSettings } from '../types';
 
 const API_BASE = '/api';
 
@@ -97,6 +97,20 @@ export const api = {
       if (!r.ok) {
         const err = await r.json();
         throw new Error(err.error || 'Failed to send test email');
+      }
+      return r.json();
+    }),
+  },
+  settings: {
+    get: (): Promise<AppSettings> => fetch(`${API_BASE}/settings`).then(r => r.json()),
+    save: (schoolYear: string) => fetch(`${API_BASE}/settings`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ schoolYear })
+    }).then(async r => {
+      if (!r.ok) {
+        const err = await r.json();
+        throw new Error(err.error || 'Failed to save settings');
       }
       return r.json();
     }),

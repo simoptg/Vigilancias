@@ -17,6 +17,7 @@ interface LoginProps {
   onLoginSuccess: (session: UserSession) => void;
   teachersList: Array<Teacher>;
   onRegisterTeacher: (teacher: Teacher) => void;
+  schoolYear: string;
 }
 
 const localTranslations = {
@@ -70,7 +71,7 @@ const localTranslations = {
   }
 };
 
-export default function LoginScreen({ lang, onSetLang, onLoginSuccess, teachersList, onRegisterTeacher }: LoginProps) {
+export default function LoginScreen({ lang, onSetLang, onLoginSuccess, teachersList, onRegisterTeacher, schoolYear }: LoginProps) {
   // Status logs
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
@@ -173,7 +174,7 @@ export default function LoginScreen({ lang, onSetLang, onLoginSuccess, teachersL
 
       {/* Footer copyright */}
       <div className="text-center text-xs text-slate-500 max-w-6xl mx-auto w-full border-t border-slate-800/40 pt-4">
-        <p>&copy; 2026 {t.appName} - {t.schoolYear}. Todos os direitos reservados.</p>
+        <p>&copy; 2026 {t.appName} - {t.schoolYearLabel}: {schoolYear}. Todos os direitos reservados.</p>
       </div>
 
     </div>

@@ -21,6 +21,7 @@ interface ReportManagerProps {
   exams: Exam[];
   allocations: Allocation[];
   availableRoles: TeacherRole[];
+  schoolYear: string;
 }
 
 export default function ReportManager({
@@ -30,6 +31,7 @@ export default function ReportManager({
   exams,
   allocations,
   availableRoles,
+  schoolYear,
 }: ReportManagerProps) {
   const t = translations[lang];
   const [filterMode, setFilterMode] = useState<'all' | 'single'>('all');
@@ -317,7 +319,7 @@ export default function ReportManager({
 
     const title = lang === 'pt' ? 'Escala Oficial de Vigilâncias' : 'Official Exams Invigilation Scale';
     const schoolName = 'Escola Secundária D. João II';
-    const schoolYearLabel = lang === 'pt' ? 'Ano Letivo: 2025/2026' : 'School Year: 2025/2026';
+    const schoolYearLabel = lang === 'pt' ? `Ano Letivo: ${schoolYear}` : `School Year: ${schoolYear}`;
     const groupMap = new Map<string, { date: string; time: string; exams: Exam[] }>();
 
     activeExams.forEach(exam => {
@@ -675,7 +677,7 @@ export default function ReportManager({
 
     const title = lang === 'pt' ? 'Lista de Vigilâncias' : 'Vigilance List';
     const schoolName = 'Escola Secundária D. João II';
-    const schoolYearLabel = lang === 'pt' ? 'Ano Letivo: 2025/2026' : 'School Year: 2025/2026';
+    const schoolYearLabel = lang === 'pt' ? `Ano Letivo: ${schoolYear}` : `School Year: ${schoolYear}`;
 
     let currentY = 20;
     const hasDateFilter = filterMode === 'single' && selectedDate;
